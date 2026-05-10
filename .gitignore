@@ -1,0 +1,81 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.crt
+
+# Dependency directories
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+public/build/
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Caches and temporary files
+.cache/
+.eslintcache
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# IDE and editor generated files
+.idea/
+.vscode/
+.fleet/
+.zed/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.tsbuildinfo
+
+# PHP generated files
+_ide_helper.php
+.phpstorm.meta.php
+.phpunit.result.cache
+.phpunit.cache/
+
+# Laravel runtime and uploads
+back/storage/*.key
+back/storage/app/private/**
+back/storage/app/public/**
+!back/storage/app/public/.gitignore
+back/storage/framework/cache/**
+!back/storage/framework/cache/.gitignore
+!back/storage/framework/cache/data/.gitignore
+back/storage/framework/sessions/**
+!back/storage/framework/sessions/.gitignore
+back/storage/framework/testing/**
+!back/storage/framework/testing/.gitignore
+back/storage/framework/views/**
+!back/storage/framework/views/.gitignore
+back/storage/logs/**
+!back/storage/logs/.gitignore
+
+# Private operational files and assets
+back/storage/app/*.xlsx
+back/storage/app/*.xls
+back/storage/app/*.csv
+back/storage/app/*.pdf
+back/public/images/*.png
+front/public/*.png

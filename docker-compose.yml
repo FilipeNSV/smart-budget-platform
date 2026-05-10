@@ -1,0 +1,69 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: smart-budget-platform-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: smart_budget_platform
+      MYSQL_USER: smart_budget_user
+      MYSQL_PASSWORD: smart_budget_password
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    container_name: smart-budget-platform-backend
+    restart: unless-stopped
+    working_dir: /app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./back:/app
+      - backend_vendor:/app/vendor
+    command: >
+      sh -lc "
+      if [ ! -f .env ]; then cp .env.example .env; fi &&
+      if [ ! -f vendor/autoload.php ]; then composer install; fi &&
+      php artisan key:generate --force &&
+      php artisan jwt:secret --force &&
+      php artisan serve --host=0.0.0.0 --port=8000
+      "
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: smart-budget-platform-frontend
+    restart: unless-stopped
+    working_dir: /app
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./front:/app
+      - frontend_node_modules:/app/node_modules
+    command: >
+      sh -lc "
+      if [ ! -f .env ]; then cp .env.example .env; fi &&
+      if [ ! -d node_modules/vite ]; then npm install; fi &&
+      npm run dev -- --host 0.0.0.0 --port 5173
+      "
+
+volumes:
+  mysql_data:
+  backend_vendor:
+  frontend_node_modules:
